@@ -340,7 +340,7 @@ function speakText(text) {
 }
 
 // ── Button interactions ───────────────────────────────────────
-caddieBtn.addEventListener('click', () => {
+function handleCaddiePress() {
   if (appState === State.PROCESSING) return;
 
   if (appState === State.SPEAKING) {
@@ -368,9 +368,14 @@ caddieBtn.addEventListener('click', () => {
   } catch (e) {
     showError('Could not start mic. Is another app using it?');
   }
-});
+}
 
-caddieBtn.addEventListener('touchend', (e) => e.preventDefault(), { passive: false });
+caddieBtn.addEventListener('click', handleCaddiePress);
+
+caddieBtn.addEventListener('touchend', (e) => {
+  e.preventDefault();
+  handleCaddiePress();
+}, { passive: false });
 
 // ── Club panel toggle ─────────────────────────────────────────
 toggleClubs.addEventListener('click', () => {
