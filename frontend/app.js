@@ -381,3 +381,4 @@ toggleClubs.addEventListener('click', () => {
 
 // ── Init ──────────────────────────────────────────────────────
 renderClubPanel();
+setInterval(() => fetch('/health').catch(() => {}), 4 * 60 * 1000);
