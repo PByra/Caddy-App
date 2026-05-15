@@ -370,12 +370,19 @@ function handleCaddiePress() {
   }
 }
 
-caddieBtn.addEventListener('click', handleCaddiePress);
+let touchHandled = false;
 
 caddieBtn.addEventListener('touchend', (e) => {
   e.preventDefault();
+  touchHandled = true;
   handleCaddiePress();
+  setTimeout(() => { touchHandled = false; }, 500);
 }, { passive: false });
+
+caddieBtn.addEventListener('click', () => {
+  if (touchHandled) return;
+  handleCaddiePress();
+});
 
 // ── Club panel toggle ─────────────────────────────────────────
 toggleClubs.addEventListener('click', () => {
